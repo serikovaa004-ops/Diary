@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Дневник">
+  <meta name="description" content="Календарь с фото и подписями.">
+  <title>Дневник</title>
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEwklEQVR42u3dP2hdVRzA8fcuD5QOTqU06dAGWgNCR+Nkt4LgkEkKQkFEB/8sjtIUqRUchZYsIqIUuweHdq6gNJsIglYoLkY0k13aCtYhEB55f3pf3j33/M67n++UpOG923M/Oefc+9K+/oPd+z1pXJUhEByCQ3AIDsEhOASH4BAcgkOCQ3AIDsEhOASH4BAcWtQGZR3umx99MPzpl1c+c8xmjjGjPPYrjrmLOCaNaeSxLvGYy8MxfTRjjnWJx1wejjrjGG2sSzxmVyuCQ3AIDsEhOASH4BAc6mD9LP+zz6c3N+t/871ffqvzbWdWT8cZ1hTH/OHr77X8txhEZqHRoWuTyAALRHLiwKJQIhUZpRMpFQcZRfuoyOCjbRxkLIAPN8E0sSQ3wepD7vf7S0ePn1peWVleObV88sizR/b/6OoXnzx89HDv46feUwp1ByzXMTd+8ZL5362snnz+4qsXn/ptZ1ZPTxnrgDIKPebky0qi9W/SaEYe5ZaPufGRz7zn+O/Jkz/+3vn+xx++uXXzq2+/nnWs4//8lXjMqfYc8+A9cezEu6+9M3bPoSw7D1crgkNwCA7BITgEh+AQHIJD3S3zq7JLR5fevzD+du/ltzb2P77y+ceP/33sbJk5BIcsK9Pb2d25tLnhNJg5BIfgEByCQ4JDcKiBGr7PsX72xb0P1s6tG9w2276zZeaQZUVwCA7BITgEh+CQ4BAcgkNwKGODgMf05z9/dfNkHH/uGBxYTPvrxyFSkWHijI6DjICjURkLPuLiICPsyLiUVVQcpo3I42PmEByavYEhSN2j7y4Pf/rMy1fh0EEWw18sgohlpVUZNf8Uju7KKMUHHHlkFOEDDsERb9qIP3nAITgEh+AQHAU2663PyLdKO4rj9t0tjuGYKCOdj/qTQfBXWKpuykg9f9Q56/Ffe6s6KyOvjyJelR10WUY7m1O/z1GwjNt3t155aT01ERvSUucMFy8dxVHzxPPRORwznfLGfVy/cQ2OoCwOcbIb9LEno2gf1aLKyHtRU/qcsbA45j+7cz7CARnlQqnIaGGfUaiPiowGH2oKghJ9VGQ09YCLsc9YQByJVpP6D1tHRnF6KjLmf/D6Z70sHxUZcz7FrOe7IB8VGfM80eLtMxYER8tXraNPd2gZpZCqyMhygovwUZFxiOdt5NTG9zEgY9Znv/fr771uVJExU83KCD55VGTkkhHfR1UKi4WUEdxHZhx13j4iwi/w5dpn5H17jegzR0dkxJw88uOY8sPRqTlj1Ef2d+UJMXOMHYUOribDPiK8X1OUZeXAWHR5n9EL805egfYc+yPSZRnXb1zzHm8TfXR8zuj1epc2N4KcjnC3z984/3b+gzjfU8KZY/uOf13YXolGu2EcL5xdc6oy1uz4+w/jlAOHlaXoNSUJDivLYqwpyZcVk0e500YqHMOE+WhHRooJO9XMYXEpekHZq/9g9366g/75p+39j9fOrTuLpcwZbew5rC/lykg+c4zOH6aQBrefqdfuNnCM+qBk/kuSFnZ1LeGY5EOR9/vt4UCkuMvAtnFQUtCtgWw4FD+vygoOwSE4BIfgEByCQ3AIDsEhwSE4BIfgEByCQ3AIDsEhOCQ4BIfgEByCQzH6H+UL82gGq8VYAAAAAElFTkSuQmCC">
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEwklEQVR42u3dP2hdVRzA8fcuD5QOTqU06dAGWgNCR+Nkt4LgkEkKQkFEB/8sjtIUqRUchZYsIqIUuweHdq6gNJsIglYoLkY0k13aCtYhEB55f3pf3j33/M67n++UpOG923M/Oefc+9K+/oPd+z1pXJUhEByCQ3AIDsEhOASH4BAcgkOCQ3AIDsEhOASH4BAcWtQGZR3umx99MPzpl1c+c8xmjjGjPPYrjrmLOCaNaeSxLvGYy8MxfTRjjnWJx1wejjrjGG2sSzxmVyuCQ3AIDsEhOASH4BAc6mD9LP+zz6c3N+t/871ffqvzbWdWT8cZ1hTH/OHr77X8txhEZqHRoWuTyAALRHLiwKJQIhUZpRMpFQcZRfuoyOCjbRxkLIAPN8E0sSQ3wepD7vf7S0ePn1peWVleObV88sizR/b/6OoXnzx89HDv46feUwp1ByzXMTd+8ZL5362snnz+4qsXn/ptZ1ZPTxnrgDIKPebky0qi9W/SaEYe5ZaPufGRz7zn+O/Jkz/+3vn+xx++uXXzq2+/nnWs4//8lXjMqfYc8+A9cezEu6+9M3bPoSw7D1crgkNwCA7BITgEh+AQHIJD3S3zq7JLR5fevzD+du/ltzb2P77y+ceP/33sbJk5BIcsK9Pb2d25tLnhNJg5BIfgEByCQ4JDcKiBGr7PsX72xb0P1s6tG9w2276zZeaQZUVwCA7BITgEh+CQ4BAcgkNwKGODgMf05z9/dfNkHH/uGBxYTPvrxyFSkWHijI6DjICjURkLPuLiICPsyLiUVVQcpo3I42PmEByavYEhSN2j7y4Pf/rMy1fh0EEWw18sgohlpVUZNf8Uju7KKMUHHHlkFOEDDsERb9qIP3nAITgEh+AQHAU2663PyLdKO4rj9t0tjuGYKCOdj/qTQfBXWKpuykg9f9Q56/Ffe6s6KyOvjyJelR10WUY7m1O/z1GwjNt3t155aT01ERvSUucMFy8dxVHzxPPRORwznfLGfVy/cQ2OoCwOcbIb9LEno2gf1aLKyHtRU/qcsbA45j+7cz7CARnlQqnIaGGfUaiPiowGH2oKghJ9VGQ09YCLsc9YQByJVpP6D1tHRnF6KjLmf/D6Z70sHxUZcz7FrOe7IB8VGfM80eLtMxYER8tXraNPd2gZpZCqyMhygovwUZFxiOdt5NTG9zEgY9Znv/fr771uVJExU83KCD55VGTkkhHfR1UKi4WUEdxHZhx13j4iwi/w5dpn5H17jegzR0dkxJw88uOY8sPRqTlj1Ef2d+UJMXOMHYUOribDPiK8X1OUZeXAWHR5n9EL805egfYc+yPSZRnXb1zzHm8TfXR8zuj1epc2N4KcjnC3z984/3b+gzjfU8KZY/uOf13YXolGu2EcL5xdc6oy1uz4+w/jlAOHlaXoNSUJDivLYqwpyZcVk0e500YqHMOE+WhHRooJO9XMYXEpekHZq/9g9366g/75p+39j9fOrTuLpcwZbew5rC/lykg+c4zOH6aQBrefqdfuNnCM+qBk/kuSFnZ1LeGY5EOR9/vt4UCkuMvAtnFQUtCtgWw4FD+vygoOwSE4BIfgEByCQ3AIDsEhwSE4BIfgEByCQ3AIDsEhOCQ4BIfgEByCQzH6H+UL82gGq8VYAAAAAElFTkSuQmCC">
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --paper: #fffdf8;
+      --ink: #3a332b;
+      --muted: #8b8172;
+      --line: rgba(58, 51, 43, 0.12);
+      --line-strong: rgba(58, 51, 43, 0.22);
+      --accent: #7a9274;
+      --accent-deep: #556b50;
+      --accent-soft: #e7efe2;
+      --terra: #c2775a;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.5 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100dvh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(900px 520px at 88% -10%, rgba(200, 216, 190, 0.55), transparent 62%),
+        radial-gradient(760px 620px at -14% 112%, rgba(214, 196, 175, 0.45), transparent 60%),
+        linear-gradient(180deg, #faf6ed 0%, #efe8db 100%);
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+      margin: 0 auto;
+      padding: calc(28px + env(safe-area-inset-top)) 18px calc(120px + env(safe-area-inset-bottom));
+    }
+
+    header .eyebrow {
+      margin: 0 0 10px;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent-deep);
+      opacity: 0.8;
+    }
+    header .eyebrow::before { content: "✦ "; }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(30px, 8.5vw, 40px);
+      line-height: 1.05;
+    }
+    header .sub { margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* ---------- month ---------- */
+    .month-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 22px 0 12px;
+    }
+    .month-nav h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 22px;
+      letter-spacing: 0.01em;
+    }
+    .mbtn {
+      width: 40px; height: 40px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 22px; line-height: 1;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .mbtn:active { background: var(--accent-soft); }
+
+    .cal-wd {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+    .cal-wd span {
+      text-align: center;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .day {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 15px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      font: inherit;
+      color: var(--ink);
+      text-align: left;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .day:active { transform: scale(0.96); }
+    .day .num {
+      position: absolute;
+      top: 6px; left: 7px;
+      z-index: 2;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1;
+    }
+    .day.has .num {
+      background: rgba(255, 253, 248, 0.88);
+      color: var(--ink);
+      padding: 2px 5px;
+      border-radius: 8px;
+    }
+    .day .ph {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+    }
+    .day.today { box-shadow: inset 0 0 0 2px var(--accent-deep); }
+    .day.today .num { color: var(--accent-deep); }
+    .day.future { opacity: 0.32; cursor: default; }
+    .day.blank { visibility: hidden; }
+
+    .cal-hint { margin: 14px 2px 0; font-size: 13px; color: var(--muted); }
+
+    /* ---------- feed ---------- */
+    .feed { display: flex; flex-direction: column; gap: 16px; margin-top: 18px; }
+
+    .entry {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--paper);
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(90, 76, 50, 0.07);
+    }
+    .entry button.open {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      font: inherit;
+    }
+    .entry img {
+      display: block;
+      width: 100%;
+      max-height: 70vh;
+      object-fit: cover;
+    }
+    .entry .cap {
+      padding: 14px 16px 16px;
+    }
+    .entry .date {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-deep);
+      margin-bottom: 4px;
+    }
+    .entry .text {
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.4;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+    .empty-feed {
+      margin: 40px 4px 0;
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.5;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* ---------- tabs ---------- */
+    .tabs {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      width: calc(100% - 24px);
+      max-width: 430px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      padding: 6px;
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 248, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 28px rgba(90, 76, 50, 0.16);
+      z-index: 20;
+    }
+    .tabs button {
+      min-height: 52px;
+      border: 0;
+      border-radius: 20px;
+      background: transparent;
+      color: var(--muted);
+      font: 11px/1.2 var(--sans);
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .tabs button svg { width: 22px; height: 22px; }
+    .tabs button.active { background: var(--accent-soft); color: var(--accent-deep); }
+
+    /* ---------- sheet ---------- */
+    .sheet {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(30, 26, 20, 0.42);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .sheet.open { opacity: 1; pointer-events: auto; }
+    .panel {
+      width: 100%;
+      max-width: 620px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      padding: 20px 18px calc(22px + env(safe-area-inset-bottom));
+      border-radius: 26px 26px 0 0;
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      transform: translateY(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sheet.open .panel { transform: translateY(0); }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sheet-head h2 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 24px; }
+    .xbtn {
+      width: 38px; height: 38px;
+      border: 0; border-radius: 12px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 24px; line-height: 1;
+      cursor: pointer;
+    }
+
+    .photo-box {
+      position: relative;
+      border: 1px dashed var(--line-strong);
+      border-radius: 18px;
+      background: #fbf8f1;
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .photo-box img { display: block; width: 100%; max-height: 46vh; object-fit: cover; }
+    .photo-box .empty-note { color: var(--muted); font-size: 14px; text-align: center; padding: 26px 16px; }
+
+    .pick-row { display: flex; gap: 10px; margin-bottom: 12px; }
+    .btn-pick {
+      flex: 1;
+      padding: 13px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--line-strong);
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      font: 14px/1.2 var(--sans);
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .field-label {
+      display: block;
+      margin: 4px 2px 6px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    textarea.cap {
+      width: 100%;
+      min-height: 84px;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fffefb;
+      color: var(--ink);
+      font: 16px/1.45 var(--sans);
+      resize: none;
+      outline: none;
+    }
+    textarea.cap:focus { border-color: var(--accent); }
+
+    .sheet-actions { display: flex; gap: 10px; margin-top: 16px; }
+    .btn {
+      flex: 1;
+      padding: 15px;
+      border: 0;
+      border-radius: 16px;
+      font: 16px/1 var(--sans);
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--accent-deep); color: #f6faf3; }
+    .btn.ghost { background: transparent; border: 1px solid var(--line-strong); color: var(--muted); }
+
+    .danger-link {
+      display: block;
+      margin: 14px auto 0;
+      border: 0;
+      background: none;
+      color: var(--terra);
+      font: 14px/1.4 var(--sans);
+      border-bottom: 1px solid rgba(194, 119, 90, 0.45);
+      padding: 2px 0;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(92px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 10px);
+      z-index: 60;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: #3a332b;
+      color: #f6f1e7;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .backup {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin: 30px 0 4px;
+    }
+    .backup button, .backup label {
+      padding: 5px 2px;
+      border: 0;
+      border-bottom: 1px solid var(--line-strong);
+      background: none;
+      color: var(--muted);
+      font: 13px/1.4 var(--sans);
+      cursor: pointer;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">дневник</p>
+      <h1 id="pageTitle">Календарь</h1>
+      <p class="sub" id="pageSub">фото на каждый день</p>
+    </header>
+
+    <section id="viewCal">
+      <div class="month-nav">
+        <button type="button" class="mbtn" id="prevMonth" aria-label="Предыдущий месяц">‹</button>
+        <h2 id="monthTitle">—</h2>
+        <button type="button" class="mbtn" id="nextMonth" aria-label="Следующий месяц">›</button>
+      </div>
+      <div class="cal-wd"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <p class="cal-hint">Нажмите на день, чтобы добавить фото и подпись. Листайте месяц свайпом влево или вправо.</p>
+    </section>
+
+    <section id="viewFeed" hidden>
+      <div class="feed" id="feed"></div>
+      <p class="empty-feed" id="feedEmpty" hidden>Пока ни одной фотографии. Добавьте первую в календаре — она появится здесь.</p>
+    </section>
+
+    <div class="backup">
+      <button type="button" id="expBtn">Сохранить копию</button>
+      <label for="impFile">Загрузить копию</label>
+      <input type="file" id="impFile" accept="application/json,.json" hidden>
+    </div>
+  </div>
+
+  <nav class="tabs" aria-label="Разделы">
+    <button type="button" id="tabCal" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="4"/><path d="M3.5 9.5h17M8 3v3M16 3v3"/></svg>
+      <span>Календарь</span>
+    </button>
+    <button type="button" id="tabFeed">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="8.6" cy="9.6" r="1.5"/><path d="m4.5 17 4.4-4.2 3.3 3 2.6-2.3 4.7 4"/></svg>
+      <span>Фото</span>
+    </button>
+  </nav>
+
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true">
+    <div class="panel">
+      <div class="sheet-head">
+        <h2 id="sheetTitle">День</h2>
+        <button type="button" class="xbtn" id="sheetClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="photo-box" id="photoBox"><span class="empty-note">Фото пока нет</span></div>
+      <div class="pick-row">
+        <label class="btn-pick" for="fileInput" id="pickLabel">Выбрать фото</label>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+      </div>
+      <label class="field-label" for="captionInput">Подпись</label>
+      <textarea class="cap" id="captionInput" maxlength="500" placeholder="Что было в этот день?"></textarea>
+      <div class="sheet-actions">
+        <button type="button" class="btn ghost" id="cancelBtn">Отмена</button>
+        <button type="button" class="btn primary" id="saveBtn">Сохранить</button>
+      </div>
+      <button type="button" class="danger-link" id="deleteBtn" hidden>Удалить фото</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var DB_NAME = "photo-diary";
+      var STORE = "days";
+      var MONTHS = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+      var MONTHS_GEN = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+      var WEEKDAYS = ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"];
+
+      var db = null;
+      var records = {};
+      var view = "cal";
+      var monthCursor = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+      var editingDate = null;
+      var pendingImg = null;
+      var pendingThumb = null;
+
+      var calGrid = document.getElementById("calGrid");
+      var monthTitle = document.getElementById("monthTitle");
+      var pageTitle = document.getElementById("pageTitle");
+      var pageSub = document.getElementById("pageSub");
+      var viewCal = document.getElementById("viewCal");
+      var viewFeed = document.getElementById("viewFeed");
+      var feedEl = document.getElementById("feed");
+      var feedEmpty = document.getElementById("feedEmpty");
+      var sheet = document.getElementById("sheet");
+      var sheetTitle = document.getElementById("sheetTitle");
+      var photoBox = document.getElementById("photoBox");
+      var fileInput = document.getElementById("fileInput");
+      var captionInput = document.getElementById("captionInput");
+      var saveBtn = document.getElementById("saveBtn");
+      var cancelBtn = document.getElementById("cancelBtn");
+      var deleteBtn = document.getElementById("deleteBtn");
+      var sheetClose = document.getElementById("sheetClose");
+      var toastEl = document.getElementById("toast");
+
+      function pad2(n) { return (n < 10 ? "0" : "") + n; }
+      function keyOf(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+      function parseKey(k) { var p = k.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2], 12); }
+      function todayKey() { return keyOf(new Date()); }
+
+      function toast(text) {
+        toastEl.textContent = text;
+        toastEl.classList.add("show");
+        clearTimeout(toastEl._t);
+        toastEl._t = setTimeout(function () { toastEl.classList.remove("show"); }, 1900);
+      }
+
+      /* ---------- IndexedDB ---------- */
+      function openDB() {
+        return new Promise(function (resolve, reject) {
+          var req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = function () {
+            if (!req.result.objectStoreNames.contains(STORE)) req.result.createObjectStore(STORE, { keyPath: "date" });
+          };
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { reject(req.error); };
+        });
+      }
+      function getAll() {
+        return new Promise(function (resolve) {
+          try {
+            var tx = db.transaction(STORE, "readonly");
+            var q = tx.objectStore(STORE).getAll();
+            q.onsuccess = function () { resolve(q.result || []); };
+            q.onerror = function () { resolve([]); };
+          } catch (e) { resolve([]); }
+        });
+      }
+      function putRec(rec) {
+        return new Promise(function (resolve, reject) {
+          var tx = db.transaction(STORE, "readwrite");
+          tx.objectStore(STORE).put(rec);
+          tx.oncomplete = function () { resolve(); };
+          tx.onerror = function () { reject(tx.error); };
+        });
+      }
+      function delRec(date) {
+        return new Promise(function (resolve) {
+          var tx = db.transaction(STORE, "readwrite");
+          tx.objectStore(STORE).delete(date);
+          tx.oncomplete = function () { resolve(); };
+          tx.onerror = function () { resolve(); };
+        });
+      }
+
+      function applyRecords(list) {
+        records = {};
+        list.forEach(function (r) { if (r && r.date) records[r.date] = r; });
+      }
+
+      /* ---------- render ---------- */
+      function render() {
+        viewCal.hidden = view !== "cal";
+        viewFeed.hidden = view !== "feed";
+        document.getElementById("tabCal").classList.toggle("active", view === "cal");
+        document.getElementById("tabFeed").classList.toggle("active", view === "feed");
+        pageTitle.textContent = view === "cal" ? "Календарь" : "Фото";
+        pageSub.textContent = view === "cal" ? "фото на каждый день" : "все снимки с подписями";
+        if (view === "cal") renderCal(); else renderFeed();
+      }
+
+      function renderCal() {
+        var y = monthCursor.getFullYear();
+        var m = monthCursor.getMonth();
+        monthTitle.textContent = MONTHS[m] + " " + y;
+        var first = (new Date(y, m, 1).getDay() + 6) % 7;
+        var days = new Date(y, m + 1, 0).getDate();
+        var tkey = todayKey();
+        var html = "";
+        for (var i = 0; i < first; i++) html += '<span class="day blank"></span>';
+        for (var d = 1; d <= days; d++) {
+          var date = new Date(y, m, d);
+          var key = keyOf(date);
+          var rec = records[key];
+          var future = key > tkey;
+          var cls = "day";
+          if (rec) cls += " has";
+          if (key === tkey) cls += " today";
+          if (future) cls += " future";
+          html += '<button type="button" class="' + cls + '" data-day="' + key + '">' +
+            '<span class="num">' + d + '</span>' +
+            (rec ? '<span class="ph" style="background-image:url(' + rec.thumb + ')"></span>' : "") +
+            '</button>';
+        }
+        calGrid.innerHTML = html;
+      }
+
+      function renderFeed() {
+        var list = Object.keys(records).sort().reverse().map(function (k) { return records[k]; });
+        feedEmpty.hidden = list.length > 0;
+        feedEl.innerHTML = list.map(function (r) {
+          var d = parseKey(r.date);
+          var label = d.getDate() + " " + MONTHS_GEN[d.getMonth()] + " " + d.getFullYear() + " · " + WEEKDAYS[d.getDay()];
+          return '<article class="entry"><button type="button" class="open" data-open-day="' + r.date + '">' +
+            '<img src="' + r.img + '" alt="Фото за ' + r.date + '">' +
+            '<div class="cap"><div class="date">' + label + '</div>' +
+            (r.caption ? '<div class="text">' + esc(r.caption) + '</div>' : "") +
+            '</div></button></article>';
+        }).join("");
+      }
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      /* ---------- photo processing ---------- */
+      function makeImg(file, maxSide, quality) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onload = function () {
+            var img = new Image();
+            img.onload = function () {
+              var k = Math.min(1, maxSide / Math.max(img.width, img.height));
+              var w = Math.max(1, Math.round(img.width * k));
+              var h = Math.max(1, Math.round(img.height * k));
+              var cv = document.createElement("canvas");
+              cv.width = w; cv.height = h;
+              cv.getContext("2d").drawImage(img, 0, 0, w, h);
+              resolve(cv.toDataURL("image/jpeg", quality));
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      /* ---------- sheet ---------- */
+      function openDay(key) {
+        editingDate = key;
+        pendingImg = null;
+        pendingThumb = null;
+        var d = parseKey(key);
+        sheetTitle.textContent = d.getDate() + " " + MONTHS_GEN[d.getMonth()] + " " + d.getFullYear();
+        var rec = records[key];
+        if (rec) {
+          photoBox.innerHTML = '<img src="' + rec.img + '" alt="">';
+          captionInput.value = rec.caption || "";
+          deleteBtn.hidden = false;
+          document.getElementById("pickLabel").textContent = "Заменить фото";
+        } else {
+          photoBox.innerHTML = '<span class="empty-note">Фото пока нет</span>';
+          captionInput.value = "";
+          deleteBtn.hidden = true;
+          document.getElementById("pickLabel").textContent = "Выбрать фото";
+        }
+        sheet.classList.add("open");
+        document.documentElement.style.overflow = "hidden";
+      }
+
+      function closeDay() {
+        sheet.classList.remove("open");
+        document.documentElement.style.overflow = "";
+        editingDate = null;
+        pendingImg = null;
+        pendingThumb = null;
+      }
+
+      fileInput.addEventListener("change", function () {
+        var f = fileInput.files && fileInput.files[0];
+        if (!f) return;
+        Promise.all([makeImg(f, 1400, 0.78), makeImg(f, 220, 0.65)]).then(function (res) {
+          pendingImg = res[0];
+          pendingThumb = res[1];
+          photoBox.innerHTML = '<img src="' + pendingImg + '" alt="">';
+          toast("Фото выбрано");
+        }).catch(function () { toast("Не получилось открыть фото"); });
+        fileInput.value = "";
+      });
+
+      saveBtn.addEventListener("click", function () {
+        if (!editingDate) return;
+        var rec = records[editingDate];
+        var img = pendingImg || (rec ? rec.img : null);
+        var thumb = pendingThumb || (rec ? rec.thumb : null);
+        if (!img) { toast("Сначала выберите фото"); return; }
+        var caption = captionInput.value.trim().slice(0, 500);
+        var newRec = { date: editingDate, img: img, thumb: thumb, caption: caption, ts: Date.now() };
+        putRec(newRec).then(function () {
+          records[editingDate] = newRec;
+          closeDay();
+          render();
+          toast("Сохранено");
+        }).catch(function () { toast("Не удалось сохранить"); });
+      });
+
+      deleteBtn.addEventListener("click", function () {
+        if (!editingDate) return;
+        var k = editingDate;
+        delRec(k).then(function () {
+          delete records[k];
+          closeDay();
+          render();
+          toast("Фото удалено");
+        });
+      });
+
+      cancelBtn.addEventListener("click", closeDay);
+      sheetClose.addEventListener("click", closeDay);
+      sheet.addEventListener("click", function (e) { if (e.target === sheet) closeDay(); });
+
+      /* ---------- events ---------- */
+      calGrid.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-day]");
+        if (!b) return;
+        if (b.classList.contains("future")) return;
+        openDay(b.getAttribute("data-day"));
+      });
+
+      feedEl.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-open-day]");
+        if (b) openDay(b.getAttribute("data-open-day"));
+      });
+
+      document.getElementById("prevMonth").addEventListener("click", function () {
+        monthCursor = new Date(monthCursor.getFullYear(), monthCursor.getMonth() - 1, 1);
+        renderCal();
+      });
+      document.getElementById("nextMonth").addEventListener("click", function () {
+        monthCursor = new Date(monthCursor.getFullYear(), monthCursor.getMonth() + 1, 1);
+        renderCal();
+      });
+
+      document.getElementById("tabCal").addEventListener("click", function () { view = "cal"; render(); window.scrollTo(0, 0); });
+      document.getElementById("tabFeed").addEventListener("click", function () { view = "feed"; render(); window.scrollTo(0, 0); });
+
+      /* swipe month */
+      var sx = null, sy = null;
+      viewCal.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) return;
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      }, { passive: true });
+      viewCal.addEventListener("touchend", function (e) {
+        if (sx === null) return;
+        var t = e.changedTouches[0];
+        var dx = t.clientX - sx, dy = t.clientY - sy;
+        sx = null; sy = null;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+          monthCursor = new Date(monthCursor.getFullYear(), monthCursor.getMonth() + (dx < 0 ? 1 : -1), 1);
+          renderCal();
+        }
+      }, { passive: true });
+
+      /* ---------- backup ---------- */
+      document.getElementById("expBtn").addEventListener("click", function () {
+        var list = Object.keys(records).map(function (k) { return records[k]; });
+        var data = { app: "photo-diary", version: 1, exportedAt: new Date().toISOString(), days: list };
+        var blob = new Blob([JSON.stringify(data)], { type: "application/json" });
+        var a = document.createElement("a");
+        var d = new Date();
+        a.href = URL.createObjectURL(blob);
+        a.download = "dnevnik-" + d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + ".json";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+        toast("Копия сохранена");
+      });
+
+      document.getElementById("impFile").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        var self = this;
+        var rd = new FileReader();
+        rd.onload = function () {
+          try {
+            var data = JSON.parse(rd.result);
+            var days = data && Array.isArray(data.days) ? data.days : null;
+            if (!days) throw new Error("bad");
+            if (!window.confirm("Загрузить копию? Дней в файле: " + days.length + ". Записи за те же даты заменятся.")) { self.value = ""; return; }
+            Promise.all(days.map(function (r) { return putRec(r); })).then(function () {
+              return getAll();
+            }).then(function (list) {
+              applyRecords(list);
+              render();
+              toast("Копия загружена");
+            });
+          } catch (e) { toast("Не удалось прочитать файл"); }
+          self.value = "";
+        };
+        rd.readAsText(f);
+      });
+
+      /* ---------- start ---------- */
+      openDB().then(function (res) {
+        db = res;
+        return getAll();
+      }).then(function (list) {
+        applyRecords(list);
+        render();
+      }).catch(function () {
+        toast("Хранилище недоступно");
+        render();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -354,6 +354,76 @@
     }
     .parch-empty { text-align: center; font-size: 16px; font-style: italic; margin: 16px 0 6px; }
 
+
+    /* ---------- HP digest: night sky wallpaper, crest, candles ---------- */
+    #viewDigest {
+      position: relative;
+      margin-top: 8px;
+      padding: 14px 12px 22px;
+      border-radius: 24px;
+      overflow: hidden;
+      background:
+        radial-gradient(520px 240px at 50% -10%, rgba(126, 156, 232, 0.30), transparent 68%),
+        radial-gradient(2px 2px at 12% 14%, #fff8d8 45%, transparent 53%),
+        radial-gradient(1.6px 1.6px at 28% 6%, #fff8d8 45%, transparent 53%),
+        radial-gradient(1.8px 1.8px at 46% 18%, #fff8d8 45%, transparent 53%),
+        radial-gradient(1.5px 1.5px at 63% 8%, #fff8d8 45%, transparent 53%),
+        radial-gradient(2px 2px at 79% 15%, #fff8d8 45%, transparent 53%),
+        radial-gradient(1.6px 1.6px at 92% 5%, #fff8d8 45%, transparent 53%),
+        radial-gradient(1.4px 1.4px at 8% 44%, #fff8d8 40%, transparent 53%),
+        radial-gradient(1.5px 1.5px at 95% 40%, #fff8d8 40%, transparent 53%),
+        linear-gradient(180deg, #141b34 0%, #1e2648 38%, #2a2a4e 66%, #1a1830 100%);
+      box-shadow: inset 0 0 70px rgba(4, 6, 18, 0.55), 0 16px 34px rgba(40, 34, 18, 0.18);
+      color: #f4e8c6;
+    }
+    #viewDigest::before {
+      content: "";
+      position: absolute; inset: 0;
+      pointer-events: none;
+      background: radial-gradient(44px 44px at 84% 7%, rgba(255, 246, 200, 0.95) 0 40%, rgba(255, 240, 180, 0.28) 46%, transparent 68%);
+      opacity: 0.9;
+    }
+    #viewDigest .month-nav { position: relative; z-index: 2; margin: 2px 0 10px; }
+    #viewDigest .month-nav h2 { color: #f3e2ae; text-shadow: 0 1px 10px rgba(255, 220, 130, 0.35); }
+    #viewDigest .mbtn {
+      background: rgba(255, 249, 226, 0.10);
+      border: 1px solid rgba(240, 214, 150, 0.38);
+      color: #f3e2ae;
+    }
+    #viewDigest .mbtn:active { background: rgba(255, 240, 200, 0.25); }
+    #digest { position: relative; z-index: 1; }
+
+    .hp-hero { position: relative; text-align: center; padding: 2px 0 0; }
+    .hp-candles { display: flex; justify-content: center; gap: 26px; font-size: 20px; margin-bottom: 2px;
+      filter: drop-shadow(0 0 10px rgba(255, 214, 130, 0.85)); }
+    .hp-candles span { animation: hpFlick 2.6s ease-in-out infinite alternate; }
+    .hp-candles span:nth-child(2) { animation-delay: .7s; }
+    .hp-candles span:nth-child(3) { animation-delay: 1.4s; }
+    @keyframes hpFlick { from { opacity: .72; transform: translateY(0); } to { opacity: 1; transform: translateY(-2px); } }
+    .hp-crest svg { width: 46px; height: 52px; display: block; margin: 4px auto 2px;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45)); }
+    .hp-lights { display: flex; justify-content: center; gap: 20px; font-size: 13px; letter-spacing: .3em;
+      color: #f3d98f; opacity: .9; margin-bottom: 6px; }
+    .hp-castle { display: block; width: 100%; height: 74px; margin: 4px auto -2px; opacity: .95; }
+    .hp-brand { font-family: var(--serif); font-size: 13px; letter-spacing: .22em; text-transform: uppercase;
+      color: #f3d98f; opacity: .9; }
+
+    .parchment { position: relative; }
+    .parchment::before {
+      content: ""; position: absolute; inset: 6px; border: 1px solid rgba(154, 123, 61, 0.38);
+      border-radius: 12px; pointer-events: none;
+    }
+    .parch-sub .ico { font-size: 14px; margin-right: 6px; letter-spacing: 0; }
+    .hp-seal {
+      width: 44px; height: 44px; margin: 16px auto 0; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #a1333b, #6d1620 70%);
+      border: 2px solid rgba(240, 205, 120, 0.55);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif); font-size: 20px; color: #f7e2a8;
+      box-shadow: 0 4px 10px rgba(80, 30, 30, 0.35), inset 0 0 10px rgba(0, 0, 0, 0.35);
+      transform: rotate(-6deg);
+    }
+
     /* ---------- buttons ---------- */
     .export-row {
       display: flex;
@@ -863,17 +933,32 @@
         return { list: list, moods: moods, avg: moodCount ? moodSum / moodCount : 0, count: moodCount, joys: joys, texts: texts, daysInMonth: new Date(y, m + 1, 0).getDate() };
       }
 
+      var HP_CREST = '<svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 2 60 12v26c0 16-12 27-28 32C16 65 4 54 4 38V12Z" fill="#7a1f2b" stroke="#e8c877" stroke-width="2.5"/><path d="M36 16 22 40h10l-4 18 18-26H34l2-16Z" fill="#f0cf7a"/></svg>';
+      var HP_CASTLE = '<svg class="hp-castle" viewBox="0 0 360 92" preserveAspectRatio="none" aria-hidden="true">' +
+        '<path d="M0 92V72h22V60l8-14 8 14v12h20V52l10-18 10 18v20h18V44l12-22 12 22v28h16V58l9-15 9 15v14h18V40l13-24 13 24v32h18V54l10-18 10 18v18h18V64l8-13 8 13v8h24V92Z" fill="#0c1126"/>' +
+        '<g fill="#ffd98a" opacity=".85"><rect x="112" y="50" width="4" height="8"/><rect x="124" y="50" width="4" height="8"/><rect x="164" y="38" width="4" height="9"/><rect x="176" y="38" width="4" height="9"/><rect x="236" y="46" width="4" height="8"/><rect x="248" y="46" width="4" height="8"/></g></svg>';
+
+      function hpHero() {
+        return '<div class="hp-hero">' +
+          '<div class="hp-candles"><span>🕯️</span><span>🕯️</span><span>🕯️</span></div>' +
+          '<div class="hp-crest">' + HP_CREST + '</div>' +
+          '<div class="hp-lights">✦ &nbsp; ✦ &nbsp; ✦</div>' +
+          HP_CASTLE +
+          '</div>';
+      }
+
       function renderDigest() {
         var y = digestCursor.getFullYear(), m = digestCursor.getMonth();
         dMonthTitle.textContent = MONTHS[m] + " " + y;
         var s = monthStats(y, m);
-        var html = '<div class="parchment">';
+        var html = hpHero() + '<div class="parchment">';
         html += '<div class="ph-title">Хроника месяца</div>';
         html += '<h3>' + MONTHS[m] + '</h3><div class="ph-year">' + y + '</div>';
         html += '<div class="orn">✦ ✦ ✦</div>';
 
         if (!s.list.length) {
           html += '<p class="parch-empty">В этом месяце в дневнике ещё пусто.<br>Запишите день — и здесь появится его история.</p>';
+          html += '<div class="hp-seal">' + MONTHS[m].charAt(0) + '</div>';
           html += '</div>';
           digestEl.innerHTML = html;
           return;
@@ -885,7 +970,7 @@
           (s.joys.length ? ' Маленьких радостей набралось ' + s.joys.length + '.' : '') + '</p>';
 
         if (s.count) {
-          html += '<div class="parch-sub">Настроение</div><div class="mood-grid">';
+          html += '<div class="parch-sub"><span class="ico">🕯️</span>Настроение</div><div class="mood-grid">';
           MOODS.forEach(function (mo) {
             var c = s.moods[mo.v] || 0;
             if (c) html += '<span class="mood-chip"><span class="e">' + mo.e + '</span>' + c + ' ' + plural(c, ["день", "дня", "дней"]) + '</span>';
@@ -893,7 +978,7 @@
           html += '</div>';
         }
 
-        html += '<div class="parch-sub">Фотоплёнка</div><div class="film">';
+        html += '<div class="parch-sub"><span class="ico">🎞️</span>Фотоплёнка</div><div class="film">';
         s.list.forEach(function (r) {
           var d = parseKey(r.date);
           var mm = moodBy(r.mood);
@@ -904,15 +989,16 @@
         html += '</div>';
 
         if (s.joys.length) {
-          html += '<div class="parch-sub">Маленькие радости</div><ul class="parch-list">' +
+          html += '<div class="parch-sub"><span class="ico">✨</span>Маленькие радости</div><ul class="parch-list">' +
             s.joys.map(function (j) { return '<li>' + j.d.getDate() + ' ' + MONTHS_GEN[j.d.getMonth()] + ' — ' + esc(j.t) + '</li>'; }).join("") + '</ul>';
         }
 
         if (s.texts.length) {
-          html += '<div class="parch-sub">Что было хорошего</div><ul class="parch-list">' +
+          html += '<div class="parch-sub"><span class="ico">🪶</span>Что было хорошего</div><ul class="parch-list">' +
             s.texts.map(function (t) { return '<li>' + t.d.getDate() + ' ' + MONTHS_GEN[t.d.getMonth()] + ' — ' + esc(t.t) + '</li>'; }).join("") + '</ul>';
         }
 
+        html += '<div class="hp-seal">' + MONTHS[m].charAt(0) + '</div>';
         html += '</div>';
         digestEl.innerHTML = html;
       }
